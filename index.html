@@ -376,9 +376,14 @@
                         <div id="lobby-skin-name" class="text-[10px] text-amber-300 font-bold truncate">الصحراء الذهبية</div>
                     </div>
                 </div>
-                <button id="btn-edit-profile" type="button" class="px-3 py-1.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-[11px] font-black text-amber-300 shrink-0 cursor-pointer">
-                    الاسم والسكن
-                </button>
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button id="btn-credits" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-amber-400/35 text-[11px] font-black text-amber-200 cursor-pointer">
+                        كريدت
+                    </button>
+                    <button id="btn-edit-profile" type="button" class="px-3 py-1.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-[11px] font-black text-amber-300 cursor-pointer">
+                        الاسم والسكن
+                    </button>
+                </div>
             </div>
 
             <!-- Mode Switch + Side Train Button -->
@@ -388,7 +393,7 @@
                         العب بالذكاء الاصطناعي
                     </button>
                     <button id="mode-online-btn" type="button" class="mode-pill py-2.5 rounded-xl border border-white/15 bg-slate-800 text-xs font-black cursor-pointer">
-                        أونلاين (غرف متعددة)
+                        مالتيبلاير
                     </button>
                 </div>
                 <button id="btn-train-side" type="button" title="وضع التدريب"
@@ -411,21 +416,37 @@
                 </div>
             </div>
 
-            <!-- Online Room Panel -->
+            <!-- Multiplayer Room Panel -->
             <div id="online-lobby-panel" class="hidden rounded-2xl bg-slate-800/90 border border-white/10 p-3.5 space-y-2.5 text-right">
                 <div class="flex items-center justify-between text-xs">
-                    <span class="font-bold text-slate-300">حالة الاتصال:</span>
-                    <span id="lobby-net-status" class="font-black text-amber-300">غير متصل</span>
+                    <span class="font-bold text-slate-300">مالتيبلاير • حالة الاتصال:</span>
+                    <span id="lobby-net-status" class="font-black text-amber-300">غرفة عامة جاهزة</span>
                 </div>
+
+                <!-- Live Rooms List (always >= 1 default room, grows dynamically) -->
+                <div class="space-y-1.5">
+                    <div class="flex items-center justify-between text-[11px] text-slate-300 font-bold">
+                        <span>الغرف المتاحة (<span id="rooms-count-label" class="text-amber-300">1</span>)</span>
+                        <span class="text-[10px] text-slate-400">كل غرفة جديدة تفتح مساحة إضافية</span>
+                    </div>
+                    <div id="rooms-list" class="space-y-1.5 max-h-36 overflow-y-auto pr-0.5"></div>
+                </div>
+
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <input id="player-name-input" type="text" maxlength="16" placeholder="اسم الفارس"
                         class="w-full rounded-xl bg-slate-900 border border-white/15 px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-amber-400">
-                    <div class="flex gap-1.5">
-                        <input id="room-code-input" type="text" maxlength="14" placeholder="كود الغرفة" dir="ltr"
-                            class="w-full rounded-xl bg-slate-900 border border-white/15 px-3 py-2 text-xs font-black text-amber-300 uppercase focus:outline-none focus:border-amber-400">
-                        <button id="btn-create-room" type="button" class="px-2.5 py-2 rounded-xl bg-amber-500 text-slate-950 text-[11px] font-black shrink-0 cursor-pointer">إنشاء</button>
-                    </div>
+                    <input id="room-code-input" type="text" maxlength="14" placeholder="اسم / كود الغرفة" dir="ltr"
+                        class="w-full rounded-xl bg-slate-900 border border-white/15 px-3 py-2 text-xs font-black text-amber-300 uppercase focus:outline-none focus:border-amber-400">
                 </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 items-center">
+                    <input id="room-password-input" type="password" maxlength="20" placeholder="باسورد اختياري (للصحاب فقط)"
+                        class="w-full rounded-xl bg-slate-900 border border-white/15 px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-amber-400">
+                    <button id="btn-create-room" type="button" class="w-full py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black cursor-pointer">
+                        + إنشاء غرفة جديدة
+                    </button>
+                </div>
+
                 <div class="flex gap-1.5">
                     <button id="btn-join-room" type="button" class="flex-1 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-xs font-black cursor-pointer">انضمام للغرفة</button>
                     <button id="btn-copy-invite" type="button" class="px-3 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-xs font-black cursor-pointer">نسخ الدعوة</button>
@@ -468,7 +489,7 @@
             <div class="flex flex-col gap-2">
                 <button id="btn-resume" type="button" class="w-full py-3 rounded-xl bg-amber-500 text-slate-950 font-black text-lg cursor-pointer">متابعة</button>
                 <button id="btn-pause-profile" type="button" class="w-full py-2.5 rounded-xl bg-amber-900/70 hover:bg-amber-800 text-amber-200 font-bold cursor-pointer">تغيير الاسم والسكن</button>
-                <button id="btn-pause-online" type="button" class="w-full py-2.5 rounded-xl bg-sky-700 hover:bg-sky-600 text-white font-bold cursor-pointer">لوبي الأونلاين / الغرفة</button>
+                <button id="btn-pause-online" type="button" class="w-full py-2.5 rounded-xl bg-sky-700 hover:bg-sky-600 text-white font-bold cursor-pointer">لوبي المالتيبلاير / الغرفة</button>
                 <button id="btn-restart-pause" type="button" class="w-full py-2.5 rounded-xl bg-slate-800 text-white font-bold cursor-pointer">إعادة اللعب</button>
             </div>
         </div>
@@ -502,6 +523,44 @@
                     <button id="btn-onboarding-save" type="button" class="flex-1 py-3 rounded-2xl bg-gradient-to-l from-emerald-400 to-amber-500 text-slate-950 font-black text-base cursor-pointer">حفظ والبدء</button>
                 </div>
             </div>
+        </div>
+    </div>
+
+    <!-- Credits Modal -->
+    <div id="credits-modal" class="fixed inset-0 items-center justify-center bg-slate-950/90 p-4 pointer-events-auto" style="display: none; z-index: 100000;">
+        <div class="w-full max-w-md rounded-3xl bg-slate-900 border border-amber-400/40 p-5 sm:p-6 text-right space-y-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <span class="text-[11px] font-black text-amber-400">فرسان المعركة • الاعتمادات</span>
+                    <h2 class="text-2xl font-black text-white">الكريدت</h2>
+                </div>
+                <button id="btn-close-credits" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-black text-slate-200 cursor-pointer">إغلاق</button>
+            </div>
+
+            <div class="rounded-2xl bg-gradient-to-l from-amber-500/20 to-slate-800 border border-amber-400/35 p-4 flex items-center justify-between">
+                <div>
+                    <div class="text-[11px] text-amber-200 font-bold">المبرمج والتطوير</div>
+                    <div class="text-xl font-black text-amber-300">سيف محمد</div>
+                </div>
+                <div class="text-3xl">⚔️</div>
+            </div>
+
+            <div class="rounded-2xl bg-slate-800/85 border border-white/10 p-3.5 space-y-2 max-h-60 overflow-y-auto">
+                <div class="text-xs font-black text-emerald-300">أبرز ما تمت إضافته وتطويره:</div>
+                <ul class="text-xs text-slate-200 space-y-1.5 list-disc pr-4 leading-relaxed">
+                    <li>زرار <strong>«🎯 تدرّب»</strong> الجانبي لدخول ميدان تدريب بأهداف ثابتة بدون ضرر.</li>
+                    <li>ترسانة 3 أسلحة (AKM، بيستول، شوت جان) مع تبديل سريع وتعبئة.</li>
+                    <li>سكوب 2X مع تثبيت وتتبّع للأهداف وحساسية منفصلة.</li>
+                    <li>نظام طاقة الجري (Stamina) مع أوتو جري وتحكم لمس كامل للموبايل.</li>
+                    <li>5 سكنات تكتيكية وهوية فارس في غرف المالتيبلاير ولوحة النتائج.</li>
+                    <li>مستويات ذكاء اصطناعي متعددة (سهل، متوسط، صعب) وخرائط متدرجة.</li>
+                    <li>مؤثرات صوتية مدمجة بالمتصفح (Web Audio).</li>
+                </ul>
+            </div>
+
+            <button id="btn-credits-ok" type="button" class="w-full py-3 rounded-2xl bg-gradient-to-l from-amber-500 to-orange-600 text-slate-950 font-black text-sm cursor-pointer">
+                تمام
+            </button>
         </div>
     </div>
 
@@ -1088,10 +1147,125 @@
                 }
             } else if (msg.type === 'kill' && msg.killerId === this.clientId) {
                 playerKills++; score += 200;
-                floatText('إصابة أونلاين +200', 'text-emerald-400');
+                floatText('إصابة مالتيبلاير +200', 'text-emerald-400');
                 updateHUD();
             }
         };
+
+        const ROOM_REGISTRY_KEY = 'forsan_mp_rooms_v1';
+        const DEFAULT_ROOM = { code: 'MAIN-1', name: 'الغرفة الرئيسية', password: '', host: 'النظام', players: 1, isDefault: true };
+        let mpRooms = [Object.assign({}, DEFAULT_ROOM)];
+        let roomSyncChannel = null;
+
+        function loadRoomsRegistry() {
+            try {
+                const raw = localStorage.getItem(ROOM_REGISTRY_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                const list = Array.isArray(parsed) ? parsed.filter(r => r && r.code) : [];
+                const hasMain = list.some(r => r.code === DEFAULT_ROOM.code);
+                mpRooms = hasMain ? list : [Object.assign({}, DEFAULT_ROOM), ...list];
+            } catch (_) {
+                mpRooms = [Object.assign({}, DEFAULT_ROOM)];
+            }
+        }
+        function saveRoomsRegistry() {
+            try { localStorage.setItem(ROOM_REGISTRY_KEY, JSON.stringify(mpRooms)); } catch (_) {}
+            try {
+                if ('BroadcastChannel' in window) {
+                    if (!roomSyncChannel) roomSyncChannel = new BroadcastChannel('forsan_mp_directory');
+                    roomSyncChannel.postMessage({ type: 'rooms_sync', rooms: mpRooms });
+                }
+            } catch (_) {}
+        }
+        function ensureExtraSlotIfNeeded() {
+            // If user created at least one custom room, ensure there is at least 3 rooms/slots available so players can keep making rooms
+            const customCount = mpRooms.filter(r => r.code !== DEFAULT_ROOM.code && !r.isSlot).length;
+            if (customCount >= 1) {
+                const existingSlots = mpRooms.filter(r => r.isSlot);
+                const targetTotal = Math.max(3, mpRooms.length);
+                let idx = existingSlots.length + 1;
+                while (mpRooms.length < targetTotal) {
+                    mpRooms.push({
+                        code: 'ROOM-' + (idx + 1),
+                        name: 'غرفة إضافية ' + (idx + 1),
+                        password: '',
+                        host: 'متاحة',
+                        players: 0,
+                        isSlot: true
+                    });
+                    idx++;
+                }
+            }
+        }
+        function renderRoomsList() {
+            const box = document.getElementById('rooms-list');
+            const countEl = document.getElementById('rooms-count-label');
+            if (!box) return;
+            if (countEl) countEl.textContent = String(mpRooms.length);
+            const activeCode = (document.getElementById('room-code-input')?.value || '').trim().toUpperCase();
+            box.innerHTML = mpRooms.map(r => {
+                const isSelected = r.code === activeCode;
+                const lockBadge = r.password ? '🔒 بباسورد' : '🌐 مفتوحة';
+                return `
+                    <div data-room-code="${r.code}" class="mp-room-row flex items-center justify-between gap-2 rounded-xl px-2.5 py-2 border cursor-pointer ${isSelected ? 'bg-amber-500/15 border-amber-400/60' : 'bg-slate-900/85 border-white/10 hover:border-white/25'}">
+                        <div class="min-w-0 text-right">
+                            <div class="text-xs font-black text-white truncate">${r.name || r.code} <span class="text-[10px] text-amber-300" dir="ltr">(${r.code})</span></div>
+                            <div class="text-[10px] text-slate-400">${lockBadge} • ${r.players || 0} لاعب</div>
+                        </div>
+                        <button type="button" data-join-code="${r.code}" class="px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-[11px] font-black text-white shrink-0 cursor-pointer">دخول</button>
+                    </div>
+                `;
+            }).join('');
+
+            box.querySelectorAll('[data-join-code]').forEach(btn => {
+                btn.addEventListener('click', (ev) => {
+                    ev.stopPropagation();
+                    const code = btn.getAttribute('data-join-code');
+                    attemptJoinRoom(code);
+                });
+            });
+            box.querySelectorAll('.mp-room-row').forEach(row => {
+                row.addEventListener('click', () => {
+                    const code = row.getAttribute('data-room-code');
+                    const inp = document.getElementById('room-code-input');
+                    if (inp) inp.value = code;
+                    renderRoomsList();
+                });
+            });
+        }
+        function attemptJoinRoom(code) {
+            const cleanCode = String(code || '').trim().toUpperCase() || DEFAULT_ROOM.code;
+            const roomObj = mpRooms.find(r => r.code === cleanCode);
+            const enteredPass = (document.getElementById('room-password-input')?.value || '').trim();
+            if (roomObj && roomObj.password && roomObj.password !== enteredPass) {
+                const fb = document.getElementById('invite-feedback');
+                if (fb) {
+                    fb.className = 'text-[11px] text-rose-400 font-bold h-4';
+                    fb.textContent = 'الباسورد غلط! الغرفة دي لصحابها بس 🔒';
+                }
+                return;
+            }
+            const inp = document.getElementById('room-code-input');
+            if (inp) inp.value = cleanCode;
+            try { localStorage.setItem(STORAGE_ROOM_KEY, cleanCode); } catch (_) {}
+            setGameMode('online');
+            const rcJoin = getForsanRoomClient(cleanCode);
+            if (rcJoin) rcJoin.joinRoom(cleanCode);
+            else onlineNet.connectRoom(cleanCode);
+            renderRoomsList();
+        }
+        loadRoomsRegistry();
+        try {
+            if ('BroadcastChannel' in window) {
+                roomSyncChannel = new BroadcastChannel('forsan_mp_directory');
+                roomSyncChannel.onmessage = (ev) => {
+                    if (ev.data && ev.data.type === 'rooms_sync' && Array.isArray(ev.data.rooms)) {
+                        mpRooms = ev.data.rooms;
+                        renderRoomsList();
+                    }
+                };
+            }
+        } catch (_) {}
 
         function setGameMode(mode) {
             gameMode = mode;
@@ -1105,6 +1279,7 @@
                 soloBtn.classList.remove('active'); onlineBtn.classList.add('active');
                 panel.classList.remove('hidden'); if (aiPanel) aiPanel.classList.add('hidden');
                 netBadge.style.display = 'inline-flex'; sbBtn.style.display = 'inline-flex';
+                renderRoomsList();
             } else {
                 onlineBtn.classList.remove('active'); soloBtn.classList.add('active');
                 panel.classList.add('hidden'); if (aiPanel) aiPanel.classList.remove('hidden');
@@ -1320,7 +1495,7 @@
                 if (savedSkin) selectedSkinId = getSkinById(savedSkin).id;
                 audioMuted = localStorage.getItem(STORAGE_MUTE_KEY) === '1';
                 if (nameInp) nameInp.value = localStorage.getItem(STORAGE_NAME_KEY) || 'فارس';
-                if (roomInp) roomInp.value = (urlRoom || localStorage.getItem(STORAGE_ROOM_KEY) || randomRoomCode()).toUpperCase();
+                if (roomInp) roomInp.value = (urlRoom || localStorage.getItem(STORAGE_ROOM_KEY) || 'MAIN-1').toUpperCase();
                 if (wsInp) wsInp.value = localStorage.getItem(STORAGE_WS_KEY) || 'ws://localhost:8080';
                 if (urlMode === 'online' || urlRoom) setGameMode('online');
                 syncProfileUI();
@@ -1329,6 +1504,13 @@
             } catch (_) {}
         })();
 
+        const creditsModal = document.getElementById('credits-modal');
+        function openCreditsModal() { if (creditsModal) creditsModal.style.display = 'flex'; }
+        function closeCreditsModal() { if (creditsModal) creditsModal.style.display = 'none'; }
+        document.getElementById('btn-credits').addEventListener('click', openCreditsModal);
+        document.getElementById('btn-close-credits').addEventListener('click', closeCreditsModal);
+        document.getElementById('btn-credits-ok').addEventListener('click', closeCreditsModal);
+        creditsModal.addEventListener('click', (e) => { if (e.target === creditsModal) closeCreditsModal(); });
         document.getElementById('btn-edit-profile').addEventListener('click', () => openOnboarding(1, false));
         document.getElementById('btn-pause-profile').addEventListener('click', () => {
             document.getElementById('pause-screen').style.display = 'none';
@@ -1389,21 +1571,40 @@
         });
         document.getElementById('mode-online-btn').addEventListener('click', () => { setGameMode('online'); onlineNet.connectRoom(getRoomCode()); });
         document.getElementById('btn-create-room').addEventListener('click', () => {
-            const code = randomRoomCode();
-            document.getElementById('room-code-input').value = code;
+            const inp = document.getElementById('room-code-input');
+            const customCode = (inp?.value || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+            const code = customCode || randomRoomCode();
+            const password = (document.getElementById('room-password-input')?.value || '').trim();
+            if (inp) inp.value = code;
+            const existingIdx = mpRooms.findIndex(r => r.code === code);
+            const newRoom = {
+                code,
+                name: password ? ('غرفة ' + getPlayerName() + ' 🔒') : ('غرفة ' + getPlayerName()),
+                password,
+                host: getPlayerName(),
+                players: 1,
+                isDefault: false,
+                isSlot: false
+            };
+            if (existingIdx >= 0) mpRooms[existingIdx] = newRoom;
+            else mpRooms.push(newRoom);
+            ensureExtraSlotIfNeeded();
+            saveRoomsRegistry();
+            renderRoomsList();
             try { localStorage.setItem(STORAGE_ROOM_KEY, code); } catch (_) {}
             setGameMode('online');
             const rcCreate = getForsanRoomClient(code);
             if (rcCreate) rcCreate.createRoom();
             else onlineNet.connectRoom(code);
+            const fb = document.getElementById('invite-feedback');
+            if (fb) {
+                fb.className = 'text-[11px] text-emerald-400 font-bold h-4';
+                fb.textContent = password ? 'تم إنشاء غرفة بباسورد!' : 'تم إنشاء غرفة مفتوحة!';
+                setTimeout(() => { fb.textContent = ''; }, 1800);
+            }
         });
         document.getElementById('btn-join-room').addEventListener('click', () => {
-            const code = getRoomCode();
-            try { localStorage.setItem(STORAGE_ROOM_KEY, code); } catch (_) {}
-            setGameMode('online');
-            const rcJoin = getForsanRoomClient(code);
-            if (rcJoin) rcJoin.joinRoom(code);
-            else onlineNet.connectRoom(code);
+            attemptJoinRoom(getRoomCode());
         });
         document.getElementById('btn-copy-invite').addEventListener('click', () => {
             const code = getRoomCode();
